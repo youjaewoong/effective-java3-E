@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PG 온라인 백오피스 인턴 채용 기획안</title>
+    <meta name="description" content="운영 자동화·문서화 역량 강화를 위한 인턴 채용 기획안" />
+    <style>
+      :root {
+        /* 쉽게 바꾸는 테마 변수 */
+        --brand: #4f46e5;
+        --brand-700: #4338ca;
+        --brand-50: #eef2ff;
+        --accent: #10b981;
+        --text: #0f172a;
+        --muted: #64748b;
+        --bg: #ffffff;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --shadow: 0 8px 30px rgba(2, 6, 23, 0.08);
+        --radius: 12px;
+        --radius-sm: 10px;
+        --radius-lg: 16px;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: var(--font);
+        color: var(--text);
+        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 18%);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* 레이아웃 */
+      .page {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+        padding: 24px;
+      }
+      @media (max-width: 980px) {
+        .page { grid-template-columns: 1fr; padding: 16px; }
+        .sidebar { position: static; top: auto; }
+      }
+
+      /* 헤더 */
+      header.hero {
+        position: relative;
+        padding: 48px 28px;
+        border-radius: var(--radius-lg);
+        background:
+          radial-gradient(1200px 400px at 10% -10%, var(--brand-50), transparent 60%),
+          linear-gradient(135deg, #ffffff, #f8fafc 45%, #eef2ff 120%);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .hero .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px; letter-spacing: .02em;
+      }
+      .hero h1 { margin: 12px 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+      .hero p.subtitle { margin: 0; color: var(--muted); font-size: 15px; }
+      .meta { display: flex; gap: 16px; margin-top: 16px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+      .cta-row { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+      .button {
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        background: var(--brand); color: #fff; border: none; border-radius: 10px;
+        padding: 10px 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(79,70,229,.22);
+      }
+      .button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+      .button.ghost { background: transparent; color: var(--brand); border: 1px dashed var(--brand-700); }
+
+      /* 사이드바 */
+      .sidebar {
+        position: sticky; top: 16px; height: max-content;
+        padding: 16px; border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--card); box-shadow: var(--shadow);
+      }
+      .sidebar h3 { margin: 4px 0 10px; font-size: 14px; color: var(--muted); }
+      .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .toc a { text-decoration: none; color: var(--text); font-size: 14px; }
+      .toc a:hover { color: var(--brand); }
+      .toc .sub { margin-left: 12px; font-size: 13px; color: var(--muted); }
+
+      /* 본문 */
+      main { display: grid; gap: 16px; }
+      section.card {
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      section.card h2 { margin: 0 0 8px; font-size: 20px; }
+      section.card h3 { margin: 18px 0 6px; font-size: 16px; color: var(--text); }
+      section.card p { margin: 8px 0; color: var(--text); }
+      section.card ul { margin: 10px 0 0 18px; color: var(--text); }
+      .muted { color: var(--muted); }
+
+      /* 강조 요소 */
+      .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: #fff; color: var(--muted); }
+      .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+      .kpi .item { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+      .kpi .value { font-weight: 800; font-size: 20px; color: var(--brand); }
+      .kpi .label { font-size: 12px; color: var(--muted); }
+
+      /* 타임라인 */
+      .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+      .timeline .step { position: relative; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+      .timeline .step .num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+      .timeline .step h4 { margin: 6px 0 4px; font-size: 14px; }
+      .timeline .step p { margin: 0; font-size: 13px; color: var(--muted); }
+
+      /* 푸터 */
+      footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 8px 8px; }
+
+      /* 프린트 */
+      @media print {
+        .sidebar, .cta-row, .hero .eyebrow { display: none !important; }
+        body { background: #fff; }
+        .page { display: block; padding: 0; }
+        header.hero { box-shadow: none; border: none; background: #fff; padding: 0; }
+        section.card { box-shadow: none; border-color: #ddd; page-break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      편집 가이드
+      - 각 섹션 텍스트만 바꿔도 레이아웃이 유지됩니다.
+      - 색상/테마는 :root 변수(위 CSS)에서 조정하세요.
+      - 목차는 h2/h3를 자동 수집합니다. 제목 바꾸면 목차도 갱신됩니다.
+      - 인쇄/PDF 저장은 오른쪽 상단 'PDF로 저장' 버튼을 누르세요.
+    -->
+    <div class="page">
+      <aside class="sidebar">
+        <h3>목차</h3>
+        <ul id="toc" class="toc"></ul>
+      </aside>
+      <div>
+        <header class="hero">
+          <span class="eyebrow">
+            <span style="width:8px;height:8px;border-radius:999px;background:var(--accent);"></span>
+            운영 자동화 · 문서화 강화
+          </span>
+          <h1>PG 온라인 백오피스 인턴 채용 기획안</h1>
+          <p class="subtitle">시니어 개발자 집중시간 회복과 인수인계 리스크 완화</p>
+          <div class="meta">
+            <span>작성자: <strong>[이름]</strong></span>
+            <span>버전: <strong>v1.0</strong></span>
+            <span>작성일: <strong>2025-08-28</strong></span>
+          </div>
+          <div class="cta-row">
+            <button class="button" onclick="window.print()">PDF로 저장</button>
+            <button class="button secondary" id="toggle-all">모두 접기/펼치기</button>
+            <a class="button ghost" href="#의사결정-요청">의사결정 요청 보기</a>
+          </div>
+        </header>
+
+        <main>
+          <section class="card" id="요약">
+            <h2>요약</h2>
+            <p>
+              시니어 개발자 리소스를 보호하고 운영 자동화를 가속하기 위해 <strong>인턴 1명(3–6개월)</strong> 채용을 제안합니다.
+              반복 운영의 스크립트화, 문서화 체계화, 인수인계 준비를 전담하여 <strong>집중시간 +20~30%p</strong>,
+              <strong>리드타임 -20% 이상</strong>의 효과를 목표로 합니다.
+            </p>
+            <div class="kpi">
+              <div class="item"><div class="value">+20~30%p</div><div class="label">시니어 개발 집중시간</div></div>
+              <div class="item"><div class="value">-20%+</div><div class="label">반복 운영 리드타임</div></div>
+              <div class="item"><div class="value">80%+</div><div class="label">문서 커버리지(SOP/런북)</div></div>
+              <div class="item"><div class="value">-15%+</div><div class="label">타팀 의존 대기시간</div></div>
+            </div>
+          </section>
+
+          <section class="card" id="배경과-문제-정의">
+            <h2>배경과 문제 정의</h2>
+            <ul>
+              <li>운영 자동화 수요 급증으로 시니어 개발자 리소스 과소</li>
+              <li>사이드 프로젝트 다수로 자동화·운영 스크립팅 상시 지원 필요</li>
+              <li>문서화/체계 도입으로 협업 품질은 향상이나, 타팀 의존·업무 몰림으로 사기 저하</li>
+              <li>코드 컨벤션 정비 및 향후 운영 인수인계 예고된 부하</li>
+              <li>크로프트 구성원 출산휴가로 단기 리소스 공백</li>
+              <li>인턴 도입으로 분위기 전환, 조직 이미지 일관성, 멘토십·리딩 재정렬 필요</li>
+            </ul>
+          </section>
+
+          <section class="card" id="목표와-KPI">
+            <h2>목표와 KPI</h2>
+            <ul>
+              <li><strong>시니어 개발 집중시간</strong>: +20~30%p</li>
+              <li><strong>반복 운영 리드타임</strong>: -20% 이상</li>
+              <li><strong>문서 커버리지</strong>(SOP/런북/체크리스트): 80%+</li>
+              <li><strong>타팀 의존 대기시간</strong>: -15% 이상</li>
+              <li><strong>인수인계 소요</strong>: T–1주 → T–2일</li>
+              <li><strong>정성지표</strong>: 팀 몰입도/사기 개선(분기 설문 +0.5점↑)</li>
+            </ul>
+          </section>
+
+          <section class="card" id="역할-정의">
+            <h2>역할 정의(인턴 1명)</h2>
+            <h3>주요 역할</h3>
+            <ul>
+              <li>운영 자동화 보조: 반복 업무 스크립트화, 배치 잡/툴링 정리</li>
+              <li>문서화 체계화: SOP·런북·체크리스트·코드 컨벤션·인수인계 자료</li>
+              <li>데이터 정제: 로그/티켓 태깅, 리드타임·결함 지표 대시보드 입력 보조</li>
+              <li>프로젝트 보조: 사이드 프로젝트 캘린더·의존성 트래킹, 스탠드업 노트/데모 준비</li>
+            </ul>
+            <h3>핵심 산출물</h3>
+            <ul>
+              <li>자동화 스크립트 모음</li>
+              <li>표준 템플릿(런북·SOP)</li>
+              <li>인수인계 패키지</li>
+              <li>주간 리포트</li>
+            </ul>
+          </section>
+
+          <section class="card" id="범위와-제외">
+            <h2>범위와 제외</h2>
+            <h3>포함</h3>
+            <ul>
+              <li>반복 운영(배치/CSV/로그/티켓)</li>
+              <li>문서화, 도구 표준화</li>
+              <li>데이터 태깅</li>
+            </ul>
+            <h3>제외</h3>
+            <ul>
+              <li>신규 대규모 기능 개발</li>
+              <li>민감 코드의 단독 배포</li>
+              <li>보안 키 관리</li>
+            </ul>
+          </section>
+
+          <section class="card" id="추진-일정">
+            <h2>추진 일정(안)</h2>
+            <div class="timeline">
+              <div class="step"><div class="num">주 0</div><h4>승인·공고</h4><p>공고 게시, 전형 시작</p></div>
+              <div class="step"><div class="num">주 1–2</div><h4>전형</h4><p>서류/과제/면접, 최종 오퍼</p></div>
+              <div class="step"><div class="num">주 3</div><h4>온보딩</h4><p>시스템 접근, 보안교육, 플로우 학습</p></div>
+              <div class="step"><div class="num">주 4–5</div><h4>우선순위화</h4><p>자동화 후보 식별, SOP 템플릿 확정</p></div>
+              <div class="step"><div class="num">주 6–9</div><h4>실행</h4><p>스크립트·문서화 동시 진행, 주간 데모</p></div>
+              <div class="step"><div class="num">주 10–12</div><h4>정리</h4><p>인수인계 패키지, KPI 측정, 전환 평가</p></div>
+            </div>
+          </section>
+
+          <section class="card" id="운영과-거버넌스">
+            <h2>운영·거버넌스</h2>
+            <ul>
+              <li>멘토 1명 지정, 주 1회 1:1(30분), 주간 데모(15분)</li>
+              <li>품질 게이트: PR 리뷰(컨벤션 체크리스트), 문서 리뷰(템플릿 준수)</li>
+              <li>도구: 이슈 트래커·위키·코드저장소·자동화 런너(사내 표준)</li>
+              <li>보안/권한: 최소권한, 스테이징 우선, 실운영 접근은 멘토 동행</li>
+            </ul>
+          </section>
+
+          <section class="card" id="채용-전략">
+            <h2>채용 전략</h2>
+            <h3>JD 요약</h3>
+            <ul>
+              <li>관심: 운영 자동화/문서화/툴링</li>
+              <li>기술: 스크립팅 1종(파이썬/셸/노코드 중 택1)</li>
+              <li>역량: 문서화, 협업 커뮤니케이션</li>
+              <li>우대: 로그·배치 경험, Notion/Confluence 템플릿화, 데이터 정제</li>
+            </ul>
+            <h3>전형 프로세스</h3>
+            <ul>
+              <li>서류 → 과제(10일: 미니 자동화·SOP 작성) → 실무·컬쳐핏 면접(각 40분) → 오퍼</li>
+            </ul>
+            <h3>평가 스코어카드</h3>
+            <ul>
+              <li>문제정의/구조화, 자동화 설계, 문서 명료성, 재현성, 협업성, 윤리/보안 인식</li>
+            </ul>
+          </section>
+
+          <section class="card" id="예산">
+            <h2>예산(가이드)</h2>
+            <ul>
+              <li>보수: 사내 인턴 기준 준수(인사와 협의)</li>
+              <li>장비/계정: 표준 노트북·계정 발급</li>
+              <li>편익: 시니어 시간 20%p 절감 × N명 × 3–6개월 &gt; 비용</li>
+            </ul>
+          </section>
+
+          <section class="card" id="리스크와-대응">
+            <h2>리스크·대응</h2>
+            <ul>
+              <li>품질 저하: 리뷰 게이트·템플릿·샘플 제공</li>
+              <li>보안/오류: 스테이징 우선·롤백 가이드·접근 최소화</li>
+              <li>온보딩 지연: 체크리스트·D-1 계정 준비</li>
+              <li>역할 모호성: 주간 OKR 정렬·백로그 공개</li>
+            </ul>
+          </section>
+
+          <section class="card" id="의사결정-요청">
+            <h2>의사결정 요청</h2>
+            <ul>
+              <li>인턴 1명, 3–6개월 채용 승인</li>
+              <li>공고 게시·전형 프로세스 착수 승인</li>
+              <li>멘토 1명 지정 및 주간 리뷰 슬롯 확정</li>
+            </ul>
+          </section>
+
+          <section class="card" id="부록-채용공고-초안">
+            <h2>부록 A. 채용공고 초안</h2>
+            <ul>
+              <li>직무: 운영 자동화/문서화 인턴(PG 온라인 백오피스)</li>
+              <li>주요업무: 반복 운영 자동화, SOP/런북 작성, 데이터 태깅, 프로젝트 보조</li>
+              <li>자격: 스크립팅 1종 이상, 문서화 역량, 협업 커뮤니케이션</li>
+              <li>우대: 로그/배치/노코드/Confluence, 프로덕션 문서 경험</li>
+              <li>근무형태: 인턴 3–6개월, 전환 가능</li>
+              <li>지원방법/제출물: 이력서·포트폴리오(자동화/문서 샘플 환영)</li>
+            </ul>
+          </section>
+
+          <section class="card" id="부록-면접질문">
+            <h2>부록 B. 면접 질문 뱅크(샘플)</h2>
+            <ul>
+              <li>반복 업무를 자동화한 경험과 재현성 확보 방법은?</li>
+              <li>문서 품질을 수치화하거나 리뷰받는 프로세스는?</li>
+              <li>민감 시스템 접근 없이 가짜 데이터로 검증하는 방법은?</li>
+            </ul>
+          </section>
+
+          <section class="card" id="부록-온보딩-체크리스트">
+            <h2>부록 C. 온보딩 체크리스트(요약)</h2>
+            <ul>
+              <li>계정/권한, 보안교육, 레포/위키 구조 이해</li>
+              <li>템플릿 학습(SOP/런북), 환경 세팅, 첫 자동화 후보 선정</li>
+              <li>주간 목표·KPI 설정, 데모 리허설</li>
+            </ul>
+          </section>
+        </main>
+
+        <footer>
+          © 2025 PG 온라인 백오피스 · 내부용 문서
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // 목차 자동 생성 및 섹션 접기/펼치기 컨트롤
+      (function() {
+        const toc = document.getElementById('toc');
+        const headings = Array.from(document.querySelectorAll('main h2, main h3'));
+        const frag = document.createDocumentFragment();
+        headings.forEach(h => {
+          const id = h.textContent.trim().replaceAll(/\s+/g, '-');
+          if (!h.id) h.id = id;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${h.id}`;
+          a.textContent = h.textContent;
+          if (h.tagName === 'H3') a.className = 'sub';
+          li.appendChild(a);
+          frag.appendChild(li);
+        });
+        toc.appendChild(frag);
+
+        // 카드 접기/펼치기 (제목 클릭)
+        const cards = Array.from(document.querySelectorAll('section.card'));
+        cards.forEach(card => {
+          const title = card.querySelector('h2');
+          title.style.cursor = 'pointer';
+          title.addEventListener('click', () => {
+            card.classList.toggle('collapsed');
+            Array.from(card.children).forEach((el, idx) => {
+              if (idx === 0) return; // h2 유지
+              el.style.display = card.classList.contains('collapsed') ? 'none' : '';
+            });
+          });
+        });
+
+        // 모두 접기/펼치기 버튼
+        const toggleAll = document.getElementById('toggle-all');
+        let collapsed = false;
+        toggleAll?.addEventListener('click', () => {
+          collapsed = !collapsed;
+          cards.forEach(card => {
+            card.classList.toggle('collapsed', collapsed);
+            Array.from(card.children).forEach((el, idx) => {
+              if (idx === 0) return;
+              el.style.display = collapsed ? 'none' : '';
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
